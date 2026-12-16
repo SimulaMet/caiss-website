@@ -1,0 +1,18 @@
+---
+import {render} from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Papers from '../../components/Papers.astro';
+import {people,papers,url} from '../../data';
+export function getStaticPaths(){return people.map(person=>({params:{id:person.id},props:{person}}))}
+const {person}=Astro.props;
+const {data:p}=person;
+const {Content}=await render(person);
+const profile='https://www.simula.no/people/'+person.id;
+const list=papers.filter(item=>item.data.authors.some(name=>name===p.name||name===p.alias));
+---
+<Site title={p.name} desc={person.body} schema={{'@type':'Person',name:p.name,jobTitle:p.role,sameAs:profile}}>
+<div class="wrap inner"><a href={url('people/')}>← People</a>
+<h1>{p.name}</h1><div class="eyebrow">{p.role} · {p.group}</div>
+<div class="prose"><Content/></div><a href={profile}>Profile and contact at Simula ↗</a>
+{list.length>0&&<><h2>Selected publications</h2><Papers list={list}/></>}
+</div></Site>

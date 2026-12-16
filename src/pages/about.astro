@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import {centre,url} from '../data';
+---
+<Site title="About the centre"><div class="wrap inner"><div class="eyebrow">Oslo, Norway</div><h1>About CAISS</h1>
+<div class="prose"><p>The Centre for AI Security and Safety brings together Simula Research Laboratory and SimulaMet. We examine how AI systems behave in practice, from individual language models to networks of interacting agents.</p>
+<p>The two groups work together because a security breach can lead to unintended harm, and a safety failure can expose a security weakness.</p></div>
+<a href={centre}>Centre information at Simula ↗</a><br/><a href={url('people/')}>Find a researcher →</a>
+</div></Site>

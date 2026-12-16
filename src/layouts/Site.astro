@@ -1,0 +1,38 @@
+---
+import '../style.css';
+import {url,centre} from '../data';
+const {title,desc="Research, tools and publications on AI security and safety from Simula Research Laboratory and SimulaMet in Oslo, Norway.",schema}=Astro.props;
+const canonical=new URL(Astro.url.pathname,Astro.site);
+const nav=[['Research','research'],['People','people'],['Publications','publications'],['Tools & data','tools'],['About','about']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} | CAISS</title>
+<meta name="description" content={desc}/><link rel="canonical" href={canonical}/>
+<link rel="icon" href={url('mark.svg')}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={desc}/>
+<meta property="og:type" content="website"/><meta property="og:url" content={canonical}/>
+<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org',...schema||{'@type':'ResearchOrganization',name:'Centre for AI Security and Safety',sameAs:centre,url:new URL(url(),Astro.site)}}).replaceAll('<','\\u003c')}/>
+<slot name="meta"/>
+</head>
+<body>
+<a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
+<header><div class="wrap flex items-center justify-between">
+<a class="logo" href={url()}><img width="39" height="39" alt="" src={url('mark.svg')}/>CAISS</a>
+<nav id="navigation">{nav.map(([label,path])=><a aria-current={Astro.url.pathname.startsWith(url(path+'/'))?'page':undefined} href={url(path+'/')}>{label}</a>)}</nav>
+<div class="flex items-center gap-5">
+<a aria-label="Search site" href={url('search/')}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></a>
+<button aria-expanded="false" aria-controls="navigation" id="menu">Menu</button>
+</div></div></header>
+<main id="main" data-pagefind-body><slot/></main>
+<footer><div class="wrap flex flex-wrap gap-6 justify-between items-center">
+<a class="logo" href={url()}><img width="32" height="32" src={url('mark.svg')} alt=""/>CAISS</a>
+<a href={centre}>CAISS at Simula ↗</a><a href="https://github.com/SimulaMet/caiss-website">GitHub ↗</a><span>Oslo, Norway</span>
+</div></footer>
+<script>
+const menu=document.querySelector('#menu')!;
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));document.querySelector('nav')!.classList.toggle('open',open)});
+</script>
+</body></html>

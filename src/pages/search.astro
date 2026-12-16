@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import {url} from '../data';
+---
+<Site title="Search"><div class="wrap inner" data-pagefind-ignore><h1>Search CAISS</h1>
+<link rel="stylesheet" href={url('search-index/pagefind-ui.css')}/>
+<div id="search"></div>
+<script is:inline src={url('search-index/pagefind-ui.js')}></script>
+<script is:inline define:vars={{base:url()}}>new PagefindUI({element:'#search',bundlePath:base+'search-index/',baseUrl:base,showImages:false});</script>
+</div></Site>

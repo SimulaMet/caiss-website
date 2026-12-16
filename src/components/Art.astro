@@ -1,0 +1,25 @@
+<canvas width="1240" height="1080" class="art" aria-hidden="true"></canvas>
+<script>
+const canvas=document.querySelector<HTMLCanvasElement>('.art')!;
+const ctx=canvas.getContext('2d')!;
+ctx.translate(620,540);
+ctx.scale(2,2);
+const tau=Math.PI*2;
+const segments=[];
+for(let j=0;j<105;j++){
+ const a=j*tau/105;
+ let last;
+ for(let i=0;i<=360;i++){
+  const t=i*tau/360, r=164+62*Math.cos(3*t+a),z=59*Math.sin(3*t+a);
+  const x=r*Math.cos(t),y=r*Math.sin(t);
+  const point=[x*1.12,y*.82+z*.66+54*Math.sin(2*t+.4),z-.32*y];
+  if(last) segments.push({last,point,j});
+  last=point;
+ }
+}
+ctx.rotate(-.49);
+for(const {last,point,j} of segments.sort((a,b)=>a.point[2]-b.point[2])){
+ ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(point[0],point[1]);
+ ctx.strokeStyle=j<50?'#ef5720':'#092e4b';ctx.lineWidth=1.12;ctx.globalAlpha=.55+point[2]/330;ctx.stroke();
+}
+</script>

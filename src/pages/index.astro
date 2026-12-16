@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import Art from '../components/Art.astro';
+import Cards from '../components/Cards.astro';
+import Papers from '../components/Papers.astro';
+import {papers,url} from '../data';
+---
+<Site title="Centre for AI Security and Safety">
+<section class="hero"><div class="wrap">
+<div class="copy">
+<div class="eyebrow flex items-center gap-3"><span class="dash"></span>Simula &amp; SimulaMet</div>
+<h1>Centre for AI<br/>Security and<br/>Safety<span class="orange">.</span></h1>
+<p>We study how AI systems fail, how they can be attacked, and how to make them safer for society.</p>
+<div class="flex flex-wrap items-center gap-6"><a class="btn" href={url('research/')}>Explore research <span>→</span></a>
+<a class="link" href={url('people/')}>Meet the team ↗</a></div>
+</div><Art/>
+</div></section>
+<section class="wrap blockspace"><div class="heading"><h2>Explore our work</h2><a class="link" href={url('tools/')}>Tools &amp; data →</a></div><Cards/></section>
+<section class="wrap blockspace"><div class="heading"><h2>Recent publications</h2><a class="link" href={url('publications/')}>View all →</a></div><Papers list={papers.slice(0,3)}/></section>
+</Site>

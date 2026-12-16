@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import {people,url} from '../../data';
+---
+<Site title="People"><div class="wrap inner">
+<div class="eyebrow">Our centre</div><h1>People</h1>
+<p class="intro">Meet researchers from our AI Safety and AI Security groups.</p>
+<div class="grid gap-6 sm:grid-cols-2">{people.map(({id,data:p})=>
+<a class="card p-7" href={url('people/'+id+'/')}>
+<div class="eyebrow">{p.group} <span class="float-right text-xl">↗</span></div>
+<h3>{p.name}</h3><p>{p.role}</p></a>)}</div>
+</div></Site>

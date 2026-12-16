@@ -1,0 +1,24 @@
+---
+import Site from '../../layouts/Site.astro';
+import Papers from '../../components/Papers.astro';
+---
+<Site title="Publications"><div class="wrap inner">
+<div class="eyebrow">Research library</div><h1>Publications</h1>
+<div class="flex flex-wrap gap-4 mb-8">
+<input type="search" class="grow" placeholder="Search titles, authors or year" aria-label="Search publications"/>
+<select aria-label="Filter publications"><option value="">All publications</option><option>Report</option><option>Preprint</option><option>Interactive</option></select></div>
+<Papers/><p id="empty" hidden>No matches. Try another name or clear the filter.</p>
+</div></Site>
+<script>
+const q=document.querySelector('input')!, kind=document.querySelector('select')!;
+function filter(){
+ let count=0;
+ for(const row of document.querySelectorAll<HTMLElement>('.row')){
+   const match=kind.value==='Interactive'?row.dataset.interactive==='yes':!kind.value||kind.value===row.dataset.kind;
+   row.hidden=!match||!row.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+   if(!row.hidden)count++;
+ }
+ document.getElementById('empty')!.hidden=count>0;
+}
+q.oninput=kind.onchange=filter;
+</script>

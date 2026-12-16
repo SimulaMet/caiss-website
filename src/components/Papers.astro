@@ -1,0 +1,7 @@
+---
+import {papers,url,dateLabel} from '../data';
+const {list=papers}=Astro.props;
+---
+<div>{list.map((p:typeof papers[number])=><a class="row" data-kind={p.data.kind} data-interactive={p.data.interactive?'yes':'no'} href={url('publications/'+p.id+'/')}>
+<div class="eyebrow">{dateLabel(p.data.date)} · {p.data.kind} {p.data.interactive&&' · Interactive'}</div>
+<div><h3>{p.data.title}</h3><p>{p.data.authors.join(', ')}</p></div><span aria-hidden="true">↗</span></a>)}</div>

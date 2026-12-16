@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import Cards from '../components/Cards.astro';
+import {url} from '../data';
+---
+<Site title="Research"><div class="wrap inner"><div class="eyebrow">Two research groups</div><h1>Research</h1>
+<div class="grid md:grid-cols-2 gap-8">
+<div><h3>AI Security</h3><p class="my-4">How can we protect AI systems from deliberate manipulation? Our group at Simula Research Laboratory studies adversarial threats and the dependencies that expose organisations to them.</p><a href={url('people/leon/')}>Group director · Leon Moonen →</a></div>
+<div><h3>AI Safety</h3><p class="my-4">When can an AI system cause unintended harm? Our group at SimulaMet tests how models and agents behave in settings such as healthcare and public services.</p><a href={url('people/michael/')}>Group director · Michael Riegler →</a></div></div>
+<h2>Research in practice</h2><Cards/></div></Site>

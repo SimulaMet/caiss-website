@@ -1,0 +1,26 @@
+---
+import {render} from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import {people,papers,url,dateLabel} from '../../data';
+export function getStaticPaths(){return papers.map(paper=>({params:{id:paper.id},props:{paper}}))}
+const {paper}=Astro.props;
+const {data:p}=paper;
+const {Content}=await render(paper);
+const doi='https://doi.org/'+p.doi;
+const bib='@misc{'+paper.id+',\n  title={'+p.title+'},\n  author={'+p.authors.join(' and ')+'},\n  year={'+p.date.slice(0,4)+'},\n  doi={'+p.doi+'}\n}';
+---
+<Site title={p.title} desc={paper.body?.split('\n').find(t=>t.trim()&&!t.startsWith('import'))}
+schema={{'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),datePublished:p.date,sameAs:doi}}>
+<Fragment slot="meta">
+<meta name="citation_title" content={p.title}/><meta name="citation_doi" content={p.doi}/>
+{p.authors.map(name=><meta name="citation_author" content={name}/>)}
+<meta name="citation_publication_date" content={p.date.replaceAll('-','/')}/>
+</Fragment>
+<article class="wrap inner"><a href={url('publications/')}>← Publications</a>
+<h1 style="font-size:clamp(32px,4vw,60px)">{p.title}</h1>
+<div class="eyebrow mb-4">{p.kind} · {dateLabel(p.date)}</div>
+{p.authors.map((name,i)=>{const author=people.find(x=>[x.data.name,x.data.alias].includes(name));return <>{i>0?', ':''}{author?<a href={url('people/'+author.id+'/')}>{name}</a>:name}</>})}
+<div class="prose"><Content/></div>
+<div class="flex gap-6 items-center flex-wrap"><a class="btn" href={doi}>Read {p.kind.toLowerCase()} ↗</a>
+<a download={paper.id+'.bib'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(bib)}>Download BibTeX</a></div>
+</article></Site>

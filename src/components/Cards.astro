@@ -1,0 +1,17 @@
+---
+import {url} from '../data';
+const cards=[
+ ['How do we test AI safety?','SimpleAudit','tools/','#ffded0','#d4450f'],
+ ['What happens when AI agents interact?','Moltbook Observatory','publications/moltbook/','#d9e9f6','#15537a'],
+ ['How is Norway using AI?','State of AI in Norway','publications/state-of-ai/','#d2eee7','#00766a']
+];
+---
+<div class="grid gap-6 md:grid-cols-3">{cards.map(([q,name,path,bg,ink],i)=>
+<a class="card" href={url(path)}>
+<svg aria-hidden="true" viewBox="0 0 360 155" style={{background:bg,color:ink}} fill="none" stroke="currentColor">
+{Array.from({length:36},(_,n)=>i===0?
+<rect x="88" y="-11" width="184" height="184" rx="38" transform={'rotate('+n*2.5+' 180 78) scale('+(1-n*.018)+') translate('+(180/(1-n*.018)-180)+' '+(78/(1-n*.018)-78)+')'}/>:
+i===1?<ellipse cx="180" cy="78" rx="137" ry="39" transform={'rotate('+n*5+' 180 78)'}/>:
+<path d={'M-10 '+(50+n*4)+' Q80 '+(-90+n*5)+' 170 '+(55+n*2)+' T380 '+(n*5-16)}/>)}
+</svg>
+<div class="p-6"><div class="eyebrow">{name} <span class="float-right text-xl">↗</span></div><h3>{q}</h3></div></a>)}</div>
